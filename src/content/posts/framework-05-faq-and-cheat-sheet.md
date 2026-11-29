@@ -3,13 +3,13 @@ title: 框架详解 (五)：辅助模块、疑难 FAQ 与 API 速查表
 published: 2026-06-06
 description: 涵盖 ZCM968SOP 控件、程序启动初始化流程、机械臂基类开发、核心 API 常见技巧、防呆设计与完整速查表。
 image: /images/framework-detailed-guide.jpg
-category: C#
+category: 工业控制
 tags:
   - 工业控制
   - 架构设计
 draft: false
 series: "BoTech 工业自动化框架开发实战"
-seriesOrder: 5
+series_order: 5
 ---
 
 > [!IMPORTANT]

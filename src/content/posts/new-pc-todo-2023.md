@@ -4,7 +4,7 @@ published: 2023-12-23
 updated: 2026-07-25
 description: 涵盖新机初始化设置、OptimizerDuck 系统优化工具实战指南、软件与 AppData/Chrome 零风险 C 盘数据迁移（mklink /J 目录联接）全过程
 image: /images/new-pc-todo-2023.jpg
-category: 学习记录
+category: DevOps与工具
 tags:
   - 系统设置
   - 效率工具

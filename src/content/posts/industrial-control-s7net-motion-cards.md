@@ -3,11 +3,11 @@ title: 工业控制与上位机开发：PLC 通讯 (S7.Net) 与运动控制卡 (
 published: 2024-10-20
 description: 解析工控机+控制卡与 PC+PLC 两种主流系统架构，详解 S7.Net 协议通讯与固高、雷赛控制卡底层 API 操作
 image: /images/industrial-control-s7net-motion-cards.jpg
-category: C#
+category: 工业控制
 tags:
   - 工业控制
   - 运动控制
-draft: true
+draft: false
 ---
 
 # 工业控制与上位机开发：PLC 通讯 (S7.Net) 与运动控制卡 (固高/雷赛) 架构与 API 实战

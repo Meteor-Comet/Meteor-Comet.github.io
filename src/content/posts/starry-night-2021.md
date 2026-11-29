@@ -3,7 +3,7 @@ title: 星
 published: 2021-09-13
 description: 记录一下21年夏天拍摄的星空
 image: /images/starry-night-2021.jpg
-category: 学习记录
+category: 生活随笔
 tags:
   - 星空
   - 生活

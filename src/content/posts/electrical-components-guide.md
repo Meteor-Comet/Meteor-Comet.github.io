@@ -7,7 +7,7 @@ category: 工业控制
 tags:
   - 电气元件
   - 工业控制
-draft: true
+draft: false
 ---
 
 # 电气元件认识

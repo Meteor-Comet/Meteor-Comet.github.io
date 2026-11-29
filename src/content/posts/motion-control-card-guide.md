@@ -2,13 +2,13 @@
 title: 运动控制卡底层原理与多轴控制工程实战
 published: 2026-07-24
 description: 深入解析 DSP+FPGA 控制卡硬件电路、脉冲当量换算、S型曲线离散化解算、CiA 402 总线状态机、PSO 硬件触发与 PID 前馈调谐
-image: ""
+image: /images/motion-control-card-guide.jpg
 category: 工业控制
 tags:
   - 运动控制
   - 工业自动化
   - C#
-draft: true
+draft: false
 ---
 
 # 运动控制卡底层原理与多轴控制工程实战

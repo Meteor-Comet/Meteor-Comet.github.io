@@ -3,13 +3,13 @@ title: 框架详解 (三)：传送带 Conveyor 系统与流线代管机制
 published: 2026-06-06
 description: 深入剖析 Conveyor.xml 拓扑配置、标准流线代管职责、载具 SN 全生命周期流转以及三大致命死锁根因剖析与排障 FAQ。
 image: /images/framework-detailed-guide.jpg
-category: C#
+category: 工业控制
 tags:
   - 工业控制
   - 架构设计
 draft: false
 series: "BoTech 工业自动化框架开发实战"
-seriesOrder: 3
+series_order: 3
 ---
 
 > [!IMPORTANT]

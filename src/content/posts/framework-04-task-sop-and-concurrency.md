@@ -3,13 +3,13 @@ title: 框架详解 (四)：自动化流程开发 SOP 与跨工站协同
 published: 2026-06-06
 description: 规范工站 7 大生命周期、自动运行状态机模板、上下游工站及机械轴跨线程协同、CCD/扫码标准通信与脱机空跑仿真。
 image: /images/framework-detailed-guide.jpg
-category: C#
+category: 工业控制
 tags:
   - 工业控制
   - 架构设计
 draft: false
 series: "BoTech 工业自动化框架开发实战"
-seriesOrder: 4
+series_order: 4
 ---
 
 > [!IMPORTANT]

@@ -3,13 +3,13 @@ title: 框架详解 (一)：架构设计与硬件参数配置
 published: 2026-06-06
 description: 深入剖析 BoTech 工业自动化框架的三层软件架构、Excel 参数配置、Enum 映射同步、5 大运行模式与底层 IO 驱动原理。
 image: /images/framework-detailed-guide.jpg
-category: C#
+category: 工业控制
 tags:
   - 工业控制
   - 架构设计
 draft: false
 series: "BoTech 工业自动化框架开发实战"
-seriesOrder: 1
+series_order: 1
 ---
 
 > [!IMPORTANT]

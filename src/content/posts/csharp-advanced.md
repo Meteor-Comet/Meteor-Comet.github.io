@@ -8,6 +8,8 @@ tags:
   - C#
   - 进阶特性
 draft: false
+series: "C# 现代编程语言核心精讲"
+series_order: 2
 ---
 
 <details open class="in-post-toc-card border border-neutral-200/80 dark:border-neutral-700/80 rounded-xl p-4 my-4 bg-neutral-50/50 dark:bg-neutral-800/30">

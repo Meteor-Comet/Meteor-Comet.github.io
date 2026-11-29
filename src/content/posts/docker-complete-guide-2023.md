@@ -3,7 +3,7 @@ title: Docker 实践指南
 published: 2023-06-30
 description: 容器化 / 虚拟化 / 部署 / DevOps / 云原生
 image: /images/docker-complete-guide-2023.jpg
-category: DevOps
+category: DevOps与工具
 tags:
   - Docker
   - 容器化

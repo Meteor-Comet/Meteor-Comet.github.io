@@ -3,7 +3,7 @@ title: 如何使用SSH连接GitHub和本地以方便git操作
 published: 2022-06-10
 description: GitHub SSH密钥配置完整指南
 image: /images/ssh-github-git-2022.jpg
-category: DevOps
+category: DevOps与工具
 tags:
   - Git
   - SSH

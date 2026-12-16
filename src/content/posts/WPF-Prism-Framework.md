@@ -30,7 +30,7 @@ draft: false
 - [2. Prism框架启动与 App.xaml.cs 核心注册详解](#2-prism框架启动与-appxamlcs-核心注册详解)
   - [2.1 改造原生的 App.xaml](#21-改造原生的-appxaml)
   - [2.2 App.xaml.cs 核心引导程序：CreateShell 与 RegisterTypes](#22-appxamlcs-核心引导程序createshell-与-registertypes)
-  - [2.3 进阶实战：在主窗体弹出前阻塞显示登录窗体](#23-进阶实战在主窗体弹出前阻塞显示登录窗体)
+  - [2.3 进阶用法：在主窗体弹出前阻塞显示登录窗体](#23-进阶用法在主窗体弹出前阻塞显示登录窗体)
 - [3. Prism的命名约定、定位器与基础 MVVM](#3-prism的命名约定定位器与基础-mvvm)
   - [3.1 约定优于配置 (Convention over Configuration)](#31-约定优于配置-convention-over-configuration)
   - [3.2 视图模型定位器 (ViewModelLocator)](#32-视图模型定位器-viewmodellocator)
@@ -192,7 +192,7 @@ namespace MyPrismApp
 
 通过这一套流程，Prism 彻底接管了应用程序的生命周期、窗口创建机制以及内部服务的装配。
 
-### 2.3 进阶实战：在主窗体弹出前阻塞显示登录窗体
+### 2.3 进阶用法：在主窗体弹出前阻塞显示登录窗体
 
 在企业级应用开发中，最常见的需求是：**程序启动时先弹出登录框，如果登录成功才显示主界面，失败则直接退出程序。**
 理解 `PrismApplication` 内部的启动顺序非常关键，它的调用链路为：`Initialize()` -> `CreateShell()` -> `InitializeShell()` -> `OnInitialized()`。

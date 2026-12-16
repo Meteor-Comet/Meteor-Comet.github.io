@@ -7925,7 +7925,7 @@ public class NamedPipeClientExample
 
 WCF（Windows Communication Foundation）是.NET框架中的一种通信技术，它提供了统一的编程模型，用于构建面向服务的应用程序。
 
-#### WCF服务契约示例
+#### WCF服务接口示例
 
 ```csharp
 using System.ServiceModel;

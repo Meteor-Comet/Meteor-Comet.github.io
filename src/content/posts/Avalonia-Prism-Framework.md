@@ -1,5 +1,5 @@
 ---
-title: Avalonia 深度架构全景指南：现代 MVVM 核心原理、ReactiveUI 响应式精讲与 Prism 企业级微核扩展
+title: Avalonia 开发笔记：MVVM 用法、ReactiveUI 与 Prism 框架
 published: 2025-03-10
 description: 从底层属性渲染机制到函数响应式编程与企业级微核解耦：全景拆解 Avalonia 生态核心机制与生产落地实战
 image: /images/Avalonia-Prism-Framework.jpg
@@ -12,7 +12,7 @@ tags:
 draft: false
 ---
 
-# Avalonia 深度架构全景指南：现代 MVVM 核心原理、ReactiveUI 响应式精讲与 Prism 企业级微核扩展
+# Avalonia 开发笔记：MVVM 用法、ReactiveUI 与 Prism 框架
 
 跨平台客户端技术在过去十年中经历了深刻的演进。从早期的平台原生包装路线（如 Xamarin.Forms / MAUI 的原生控件映射模式）到纯自绘技术路线（如 Flutter 的 Skia/Impeller 管道），开发者始终在“平台一致性”、“渲染性能”以及“开发范式”之间权衡。
 
@@ -42,15 +42,15 @@ draft: false
   - [1.1 跨平台 GUI 的三大技术路线与 Avalonia 的自绘定位](#11-跨平台-gui-的三大技术路线与-avalonia-的自绘定位)
   - [1.2 颠覆 WPF 传统：AvaloniaProperty 体系源码级重构](#12-颠覆-wpf-传统avaloniaproperty-体系源码级重构)
   - [1.3 为什么 Avalonia 天生是响应式的？GetObservable 与 Bind 底层机制](#13-为什么-avalonia-天生是响应式的getobservable-与-bind-底层机制)
-- [二、 Avalonia 现代标准 MVVM 实战与底层原理 (CommunityToolkit.Mvvm)](#二-avalonia-现代标准-mvvm-实战与底层原理-communitytoolkitmvvm)
+- [二、 Avalonia 现代标准 MVVM 示例与底层原理 (CommunityToolkit.Mvvm)](#二-avalonia-现代标准-mvvm-示例与底层原理-communitytoolkitmvvm)
   - [2.1 MVVM 运转闭环与编译期绑定 (CompiledBinding) 的革命](#21-mvvm-运转闭环与编译期绑定-compiledbinding-的革命)
   - [2.2 CommunityToolkit.Mvvm 核心机制与源码生成器原理](#22-communitytoolkitmvvm-核心机制与源码生成器原理)
-  - [2.3 异步命令与状态管理实战](#23-异步命令与状态管理实战)
+  - [2.3 异步命令与状态管理示例](#23-异步命令与状态管理示例)
   - [2.4 Avalonia 高级绑定与内联转换器 (FuncValueConverter)](#24-avalonia-高级绑定与内联转换器-funcvalueconverter)
 - [三、 Avalonia 深度拥抱 ReactiveUI：函数响应式编程 (FRP) 的降维打击](#三-avalonia-深度拥抱-reactiveui函数响应式编程-frp-的降维打击)
   - [3.1 核心哲学：从“状态拉取”到“事件流编排” (Everything is a Stream)](#31-核心哲学从状态拉取到事件流编排-everything-is-a-stream)
   - [3.2 ReactiveObject 与底层通知双管道](#32-reactiveobject-与底层通知双管道)
-  - [3.3 神级监听管道：WhenAnyValue 核心原理与操作符编排实战](#33-神级监听管道whenanyvalue-核心原理与操作符编排实战)
+  - [3.3 神级监听管道：WhenAnyValue 核心原理与操作符编排示例](#33-神级监听管道whenanyvalue-核心原理与操作符编排示例)
   - [3.4 ReactiveCommand 异步命令深度剖析](#34-reactivecommand-异步命令深度剖析)
   - [3.5 ObservableAsPropertyHelper (OAPH)：只读派生属性的终极方案](#35-observableaspropertyhelper-oaph只读派生属性的终极方案)
   - [3.6 海量高频数据流引擎：ReactiveUI 结合 DynamicData](#36-海量高频数据流引擎reactiveui-结合-dynamicdata)
@@ -65,7 +65,7 @@ draft: false
   - [5.5 绝对解耦的弹层服务 (DialogService)](#55-绝对解耦的弹层服务-dialogservice)
   - [5.6 事件聚合器 (EventAggregator) 弱引用跨模块通信](#56-事件聚合器-eventaggregator-弱引用跨模块通信)
   - [5.7 插件化微内核架构：模块化系统 (Modularity)](#57-插件化微内核架构模块化系统-modularity)
-- [六、 生产级避坑指南与全景总结](#六-生产级避坑指南与全景总结)
+- [六、 常见问题与总结](#六-常见问题与总结)
   - [6.1 核心陷阱与防御式排查](#61-核心陷阱与防御式排查)
   - [6.2 总结：从轻量跨平台到重工业巨构的演进法则](#62-总结从轻量跨平台到重工业巨构的演进法则)
 
@@ -205,7 +205,7 @@ IDisposable bindingSubscription = myTextBlock.Bind(TextBlock.TextProperty, clock
 
 ---
 
-## 二、 Avalonia 现代标准 MVVM 实战与底层原理 (CommunityToolkit.Mvvm)
+## 二、 Avalonia 现代标准 MVVM 示例与底层原理 (CommunityToolkit.Mvvm)
 
 在进入复杂的函数式编程之前，必须首先建立对现代标准 MVVM（Model-View-ViewModel）的深刻理解。当下 .NET 社区中最主流、微软官方力推的 MVVM 基础库是 **`CommunityToolkit.Mvvm`**（原 MVVM Light 作者主导的跨平台高性能重构版本）。
 
@@ -352,7 +352,7 @@ partial class UserProfileViewModel
 - **级联通知**：通过 `[NotifyPropertyChangedFor]` 特性，自动把派生只读属性（如 `DisplayName`）的广播合并抛出；
 - **分部方法钩子**：无需重写 Setter，实现 `partial void OnUserNameChanged(string value)` 即可在属性变更时执行联动。
 
-### 2.3 异步命令与状态管理实战
+### 2.3 异步命令与状态管理示例
 
 在桌面客户端中，如果把耗时的 I/O 操作直接写在同步命令里，会立即冻结 UI 线程造成“界面无响应”（Windows 弹出假死转圈）。
 
@@ -508,7 +508,7 @@ public class SensorMonitorViewModel : ReactiveObject
 }
 ```
 
-### 3.3 神级监听管道：WhenAnyValue 核心原理与操作符编排实战
+### 3.3 神级监听管道：WhenAnyValue 核心原理与操作符编排示例
 
 **`WhenAnyValue`** 是 ReactiveUI 皇冠上的明珠。它的核心功能是：**将对象上任意属性的变化，捕获并转换为一条强类型的 Rx 数据流**。
 
@@ -519,7 +519,7 @@ public class SensorMonitorViewModel : ReactiveObject
 1. **属性链穿透与 Null 安全防护**：如果 `SelectedUser` 变为了 `null`，传统的链式监听会直接抛出 `NullReferenceException` 闪退。而 `WhenAnyValue` 内部编译了表达式树，当链条中任意一个父节点变为 `null` 时，它会静默捕获，并将发射的值判定为 `default(T)`，绝不崩溃；当 `SelectedUser` 重新赋值时，它会自动在新的子对象上重新绑定监听器；
 2. **弱事件管理与内存安全**：它内部通过弱引用和订阅生命周期管理器挂载属性监听，当 ViewModel 销毁时，不会因为残留的事件句柄而阻碍垃圾回收（GC）。
 
-#### B. 生产级实战一：高频联想搜索框（防抖、去重、并发取消）
+#### B. 示例一：高频联想搜索框（防抖、去重、并发取消）
 传统代码需要手写定时器、处理线程安全以及维护取消令牌。而在 ReactiveUI 中，仅需数行声明式管道：
 
 ```csharp
@@ -574,7 +574,7 @@ public class SearchViewModel : ReactiveObject
 }
 ```
 
-#### C. 生产级实战二：多输入联动动态校验矩阵
+#### C. 示例二：多输入联动动态校验矩阵
 ```csharp
 // 监听三个字段，动态生成一条是否允许注册的布尔流
 IObservable<bool> canRegisterStream = this.WhenAnyValue(
@@ -1283,7 +1283,7 @@ protected override IModuleCatalog CreateModuleCatalog()
 
 ---
 
-## 六、 生产级避坑指南与全景总结
+## 六、 常见问题与总结
 
 在大型 Avalonia 应用落地过程中，以下深坑是踩坑频率最高、最具破坏性的陷阱。请务必对照排查。
 

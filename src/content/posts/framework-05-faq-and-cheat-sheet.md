@@ -1,5 +1,5 @@
 ---
-title: 框架详解 (五)：辅助模块、疑难 FAQ 与 API 速查表
+title: 框架详解 (五)：辅助模块、常见问题与接口速查
 published: 2026-06-06
 description: 涵盖 ZCM968SOP 控件、程序启动初始化流程、机械臂基类开发、核心 API 常见技巧、防呆设计与完整速查表。
 image: /images/framework-detailed-guide.jpg
@@ -8,7 +8,7 @@ tags:
   - 工业控制
   - 架构设计
 draft: false
-series: "BoTech 工业自动化框架开发实战"
+series: "BoTech 工业自动化框架学习笔记"
 series_order: 5
 ---
 
@@ -39,7 +39,7 @@ series_order: 5
   - [11.1 TasksInteraction 跨线程通信详解](#111-tasksinteraction-跨线程通信详解)
   - [11.2 MainConvId 详解](#112-mainconvid-详解)
   - [11.3 TipsDialogForm 弹框详解](#113-tipsdialogform-弹框详解)
-  - [11.4 扫码/视觉复选框使能检查防呆设计](#114-扫码视觉复选框使能检查防呆设计)
+  - [11.4 扫码/视觉复选框使能检查防错检查](#114-扫码视觉复选框使能检查防错检查)
   - [11.5 核心 API 快速导航表](#115-核心-api-快速导航表)
 - [12. API 速查表](#12-api-速查表)
   - [Motion & mFunction](#motion--mfunction)
@@ -331,7 +331,7 @@ if (AlarmCenter.XAlarmRecord.Instance.TipsDiglogForm(
 
 ---
 
-### 11.4 扫码/视觉复选框使能检查防呆设计
+### 11.4 扫码/视觉复选框使能检查防错检查
 
 在 `AutoRun` 状态机处理扫码或相机对位前，必须通过 `mGlobal.FuncCheck(FuncChk.xxx)` 对功能使能复选框进行防御性检查：
 

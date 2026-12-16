@@ -1,5 +1,5 @@
 ---
-title: ASP.NET Core 企业级架构实战 (三)：关系型数据库设计、SQL 性能调优与 NoSQL 混合存储
+title: ASP.NET Core 学习笔记 (三)：数据库设计、SQL 优化与常用存储
 published: 2025-01-15
 description: 深度剖析企业级数据库建模范式、B+Tree 索引底层原理、SQL 执行计划分析、EF Core 性能陷阱与 Dapper 双剑合璧、死锁防御及 MongoDB/Elasticsearch 混合存储实战。
 image: /images/ASP-NET-Notes.jpg
@@ -11,7 +11,7 @@ tags:
   - EF Core
   - NoSQL
 draft: false
-series: "ASP.NET Core 企业级架构与高并发实战"
+series: "ASP.NET Core 后端开发学习笔记"
 seriesOrder: 3
 ---
 
@@ -33,21 +33,21 @@ seriesOrder: 3
   - [1.3 字段类型精细化：存储密度与时区陷阱](#13-字段类型精细化存储密度与时区陷阱)
 - [2. SQL 调优与索引底层硬核解析（SQL Server / MySQL）](#2-sql-调优与索引底层硬核解析sql-server--mysql)
   - [2.1 B+Tree 存储架构：聚簇索引 vs 二级索引底层图解](#21-btree-存储架构聚簇索引-vs-二级索引底层图解)
-  - [2.2 回表查询（Lookup）与覆盖索引（Covering Index）实战](#22-回表查询lookup与覆盖索引covering-index实战)
+  - [2.2 回表查询（Lookup）与覆盖索引（Covering Index）示例](#22-回表查询lookup与覆盖索引covering-index示例)
   - [2.3 最左前缀原则与索引失效的 8 大生产陷阱](#23-最左前缀原则与索引失效的-8-大生产陷阱)
   - [2.4 执行计划（Execution Plan）深度诊断与深分页优化](#24-执行计划execution-plan深度诊断与深分页优化)
   - [2.5 死锁（Deadlock）根因排查与防御代码准则](#25-死锁deadlock根因排查与防御代码准则)
 - [3. ORM 生产级极限调优：EF Core vs Dapper 双剑合璧](#3-orm-生产级极限调优ef-core-vs-dapper-双剑合璧)
   - [3.1 EF Core 性能陷阱：1+N 查询、笛卡尔积与 AsSplitQuery](#31-ef-core-性能陷阱1n-查询笛卡尔积与-assplitquery)
   - [3.2 性能杀手：跟踪开销！全面启用 AsNoTracking 深度技巧](#32-性能杀手跟踪开销全面启用-asnotracking-深度技巧)
-  - [3.3 批量写操作突破：EFCore.BulkExtensions 实战](#33-批量写操作突破efcorebulkextensions-实战)
+  - [3.3 批量写操作突破：EFCore.BulkExtensions 示例](#33-批量写操作突破efcorebulkextensions-示例)
   - [3.4 报表与高频读：集成 Dapper 轻量极速映射](#34-报表与高频读集成-dapper-轻量极速映射)
 - [4. 并发控制与事务一致性保障](#4-并发控制与事务一致性保障)
   - [4.1 悲观锁 vs 乐观并发控制（RowVersion / Timestamp）](#41-悲观锁-vs-乐观并发控制rowversion--timestamp)
   - [4.2 本地事务传播与分布式柔性事务 Saga 概览](#42-本地事务传播与分布式柔性事务-saga-概览)
 - [5. NoSQL 混合存储场景落地：MongoDB 与 Elasticsearch](#5-nosql-混合存储场景落地mongodb-与-elasticsearch)
-  - [5.1 MongoDB 实战：动态表单、电商 SKU 规格与时序数据落地](#51-mongodb-实战动态表单电商-sku-规格与时序数据落地)
-  - [5.2 Elasticsearch 实战：倒排索引原理与千万级全文检索/日志排查](#52-elasticsearch-实战倒排索引原理与千万级全文检索日志排查)
+  - [5.1 MongoDB 示例：动态表单、电商 SKU 规格与时序数据落地](#51-mongodb-示例动态表单电商-sku-规格与时序数据落地)
+  - [5.2 Elasticsearch 示例：倒排索引原理与千万级全文检索/日志排查](#52-elasticsearch-示例倒排索引原理与千万级全文检索日志排查)
 
 </div>
 </details>
@@ -151,7 +151,7 @@ flowchart TD
 
 ---
 
-### 2.2 回表查询（Lookup）与覆盖索引（Covering Index）实战
+### 2.2 回表查询（Lookup）与覆盖索引（Covering Index）示例
 
 #### 什么是回表查询（Key Lookup）？
 当你执行：
@@ -324,7 +324,7 @@ var devices = await db.Devices
 
 ---
 
-### 3.3 批量写操作突破：EFCore.BulkExtensions 实战
+### 3.3 批量写操作突破：EFCore.BulkExtensions 示例
 
 若要向数据库批量插入 50,000 条传感器日志：
 ```csharp
@@ -443,7 +443,7 @@ flowchart TD
     API -->|全文检索、多维复合统计、ELK 运维排障| ES[(Elasticsearch 集群)]
 ```
 
-### 5.1 MongoDB 实战：动态表单、电商 SKU 规格与时序数据落地
+### 5.1 MongoDB 示例：动态表单、电商 SKU 规格与时序数据落地
 
 #### 核心适用场景剖析：
 1. **企业 OA / CRM 动态自定义表单与审批工单**：
@@ -484,7 +484,7 @@ public class MongoDynamicFormRepository
 
 ---
 
-### 5.2 Elasticsearch 实战：倒排索引原理与千万级全文检索/日志排查
+### 5.2 Elasticsearch 示例：倒排索引原理与千万级全文检索/日志排查
 
 #### 为什么关系数据库 `LIKE '%keyword%'` 在大数据量下必然崩盘？
 关系型数据库基于 B+Tree 索引，只能针对正向排序的数据进行前缀匹配。包含通配符的模糊搜索必然导致遍历每一行的每一个字符做字符串匹配，复杂度为 $O(N)$。

@@ -105,7 +105,7 @@ draft: true
 - [14. CommunityToolkit.Mvvm 框架详解](#14-communitytoolkitmvvm-框架详解)
   - [14.1 什么是 CommunityToolkit.Mvvm？](#141-什么是-communitytoolkitmvvm)
   - [14.2 工具包中的核心骨架对象](#142-工具包中的核心骨架对象)
-  - [14.3 项目实战：标准使用三步曲](#143-项目实战标准使用三步曲)
+  - [14.3 项目示例：标准使用三步曲](#143-项目示例标准使用三步曲)
   - [14.4 优雅架构：视图模型定位器（ViewModelLocator）的封装与扩展](#144-优雅架构视图模型定位器viewmodellocator的封装与扩展)
   - [14.5 核心工具：源生成器（Source Generators）深度剖析](#145-核心工具源生成器source-generators深度剖析)
   - [14.6 信使机制（Messenger）：打通组件任督二脉](#146-信使机制messenger打通组件任督二脉)
@@ -114,13 +114,13 @@ draft: true
 - [15. 轻量级国产 ORM 神器：SqlSugar 详细使用指南](#15-轻量级国产-orm-神器sqlsugar-详细使用指南)
   - [17.1 引入 SqlSugar 与基础对象映射 (DbFirst/CodeFirst)](#171-引入-sqlsugar-与基础对象映射-dbfirstcodefirst)
   - [17.2 进阶操作：结合依赖注入 (DI) 在 WPF 中的应用](#172-进阶操作结合依赖注入-di-在-wpf-中的应用)
-  - [17.3 经典 CRUD（增删改查）语法实战](#173-经典-crud增删改查语法实战)
+  - [17.3 经典 CRUD（增删改查）语法示例](#173-经典-crud增删改查语法示例)
 - [16. 全球性能第一的微型 ORM：Dapper 全场景 API 使用大全](#16-全球性能第一的微型-ormdapper-全场景-api-使用大全)
   - [16.1 核心 API 全家桶解析 (Query / Execute 家族)](#161-核心-api-全家桶解析-query--execute-家族)
   - [16.2 进阶用法：让 Dapper 与传统 ORM 并驾齐驱](#162-进阶用法让-dapper-与传统-orm-并驾齐驱)
   - [16.3 与 WPF 及现代依赖注入 (DI) 的彻底融合](#163-与-wpf-及现代依赖注入-di-的彻底融合)
   - [16.4 SqlSugar vs Dapper 的使用抉择总结](#164-sqlsugar-vs-dapper-的使用抉择总结)
-- [17. WPF 现代 UI 控件库详解：HandyControl 全场景实战](#17-wpf-现代-ui-控件库详解handycontrol-全场景实战)
+- [17. WPF 现代 UI 控件库详解：HandyControl 常见控件用法](#17-wpf-现代-ui-控件库详解handycontrol-常见控件用法)
   - [17.1 引入与全局配置初始化](#171-引入与全局配置初始化)
   - [17.2 基础输入控件的彻底进化 (按钮与输入框)](#172-基础输入控件的彻底进化-按钮与输入框)
   - [17.3 进阶视觉/布局组件](#173-进阶视觉布局组件)
@@ -2486,7 +2486,7 @@ public class MainViewModel
     *   `WeakReferenceMessenger`：弱引用信使（官方最推荐的默认实现）。
     *   `StrongReferenceMessenger`：强引用信使（性能最好，但容易造成内存泄漏）。
 
-### 14.3 项目实战：标准使用三步曲
+### 14.3 项目示例：标准使用三步曲
 
 1.  **安装依赖**：通过 NuGet 包管理器安装 `CommunityToolkit.Mvvm` 包。如果您还需要依赖注入，可以一并安装 `Microsoft.Extensions.DependencyInjection`。
 2.  **规整架构**：在项目中按规范规划文件夹。推荐的最基础的三层/四层结构：`Models`, `Views`, `ViewModels`, `Services`。
@@ -2632,7 +2632,7 @@ public partial class UserViewModel : ObservableObject
     *   **它的优点为极限性能**：因为无需追踪和维护弱引用的回收耗时，它的派发吞吐性能远超前者。
     *   **它的代价是严苛的开发意识**：使用它，在那个窗口关闭时**必须绝对手动去取消订阅收件人（Unregister）**。少写一句注销代码而强引用绑架着目标对象，那么那个窗口就永远不会被内存回收掉，最终导致客户端崩溃。只有对游戏渲染、大量毫秒级消息通讯的应用才需考虑性能取舍而去使用它。
 
-#### 实战三段式必考题：如何操作信使？（代码示例）
+#### 示例三段式必考题：如何操作信使？（代码示例）
 
 **1. 如何创建一个消息类型？（用来承载传递内容的数据包）**
 通常派生自 `ValueChangedMessage<T>`，用来代表这是一个明确携带值改变的消息类型。
@@ -3116,7 +3116,7 @@ public partial class UserViewModel : ObservableObject
 }
 ```
 
-### 17.3 经典 CRUD（增删改查）语法实战
+### 17.3 经典 CRUD（增删改查）语法示例
 
 **1. 高级查询 (Queryable)：**
 SqlSugar 的 Lambda 查询表达式支持极其丰富。
@@ -3562,7 +3562,7 @@ public class UserService : IUserService
 
 ---
 
-## 17. WPF 现代 UI 控件库详解：HandyControl 全场景实战
+## 17. WPF 现代 UI 控件库详解：HandyControl 常见控件用法
 
 WPF 原生的控件虽然强大，但在 2026 年现代 UI 审美标准下，原生的基础控件视觉效果显得非常老旧（类似于 Windows 7/8 风格）。为了实现扁平化、流线型以及具有高阶交互动画的现代化界面，在商业项目中我们极少原生地从零手搓圆角和阴影，而是全栈引入成熟的开源 UI 框架。
 

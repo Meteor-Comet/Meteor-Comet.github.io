@@ -1,5 +1,5 @@
 ---
-title: 框架详解 (一)：架构设计与硬件参数配置
+title: 框架详解 (一)：软件结构与硬件参数配置
 published: 2026-06-06
 description: 深入剖析 BoTech 工业自动化框架的三层软件架构、Excel 参数配置、Enum 映射同步、5 大运行模式与底层 IO 驱动原理。
 image: /images/framework-detailed-guide.jpg
@@ -8,7 +8,7 @@ tags:
   - 工业控制
   - 架构设计
 draft: false
-series: "BoTech 工业自动化框架开发实战"
+series: "BoTech 工业自动化框架学习笔记"
 series_order: 1
 ---
 
@@ -128,7 +128,7 @@ Excel 与 `EnumName.cs` 内枚举项的精确映射如下：
 | **`ParList.xlsx` (100至131)** | `FuncChk` | 仅映射 Excel 索引 100至131 处的布尔复选框开关。首项显式声明：<br>`Enable_Security_ = 100`。 |
 | **`ParList.xlsx` (0至99, 150+)** | `UserPar` | 映射所有常规数值参数。首项显式声明：<br>`扫码失败次数 = 0`；并在 150 后显式声明：<br>`Machine_runMode = 150`。 |
 
-#### 2.2.2 硬件配置与枚举修改的手动同步 SOP 流程
+#### 2.2.2 硬件配置与枚举修改的手动同步 操作步骤
 
 在需要添加或修改系统参数时，请务必执行以下规范流程：
 

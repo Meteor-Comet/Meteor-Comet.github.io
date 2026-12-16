@@ -1,5 +1,5 @@
 ---
-title: 框架详解 (二)：核心运动控制与 WorkShare 子对象 API
+title: 框架详解 (二)：运动控制与 WorkShare 常用接口
 published: 2026-06-06
 description: 详解单轴/多轴运动到位、气缸一体化动作等待、Socket 网络通讯、跨工站 MRE 双向握手及多轴直线插补 API。
 image: /images/framework-detailed-guide.jpg
@@ -8,7 +8,7 @@ tags:
   - 工业控制
   - 架构设计
 draft: false
-series: "BoTech 工业自动化框架开发实战"
+series: "BoTech 工业自动化框架学习笔记"
 series_order: 2
 ---
 

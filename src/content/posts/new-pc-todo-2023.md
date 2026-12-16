@@ -34,7 +34,7 @@ Windows 默认将“桌面”、“文档”、“下载”等文件夹放置在
 
 ---
 
-## 2. 系统瘦身与隐私优化神器：OptimizerDuck 实战指南
+## 2. 系统瘦身与隐私优化神器：OptimizerDuck 使用指南
 
 针对 Windows 10/11 繁杂的后台服务、遥测追踪与自带预装软件，推荐使用开源便携工具 **OptimizerDuck**（如 `optimizerDuck-Windows-x64-2.24.2.exe`）进行一键清理。
 
@@ -72,7 +72,7 @@ OptimizerDuck（项目托管于 GitHub）是一款完全免费、开源且绿色
 ### 3.2 目录联接（mklink /J）工作原理
 `mklink /J` 可以为指定文件夹在 C 盘创建一个透明的“快捷指针”，对任何软件和系统而言，读取 `C:\Path` 依然完全正常，但数据实际在后台被透明重定向读写到了 `D:\Path`，完全不占用 C 盘空间。
 
-### 3.3 实战案例：迁移 Google Chrome 数据与缓存到 D 盘
+### 3.3 应用示例：迁移 Google Chrome 数据与缓存到 D 盘
 
 Google Chrome 的用户配置、插件与缓存默认堆积在 `C:\Users\用户名\AppData\Local\Google\Chrome` 中，空间可达几 GB 至几十 GB。
 

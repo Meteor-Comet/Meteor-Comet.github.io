@@ -1,5 +1,5 @@
 ---
-title: ASP.NET Core 企业级架构实战 (一)：运行时内核、管道模型与依赖注入深度剖析
+title: ASP.NET Core 学习笔记 (一)：启动流程、请求管道与依赖注入
 published: 2025-01-10
 description: 深度剖析 ASP.NET Core 启动宿主模型、Kestrel 底层机制、中间件执行链路、Filter 拦截管道、MVC 底层机制与 DI 生命周期捕获陷阱。
 image: /images/ASP-NET-Notes.jpg
@@ -9,7 +9,7 @@ tags:
   - 架构设计
   - 后端开发
 draft: false
-series: "ASP.NET Core 企业级架构与高并发实战"
+series: "ASP.NET Core 后端开发学习笔记"
 seriesOrder: 1
 ---
 
@@ -32,13 +32,13 @@ seriesOrder: 1
 - [2. 请求流转全景：中间件洋葱模型（Middleware Pipeline）核心机制](#2-请求流转全景中间件洋葱模型middleware-pipeline核心机制)
   - [2.1 RequestDelegate 委托链与编译期组合原理](#21-requestdelegate-委托链与编译期组合原理)
   - [2.2 两种中间件实现模式：基于约定 vs 基于工厂（IMiddleware）](#22-两种中间件实现模式基于约定-vs-基于工厂imiddleware)
-  - [2.3 生产级实战：链路追踪 CorrelationId 贯穿与 Request.Body 重复读取](#23-生产级实战链路追踪-correlationid-贯穿与-requestbody-重复读取)
+  - [2.3 常用示例：链路追踪 CorrelationId 贯穿与 Request.Body 重复读取](#23-常用示例链路追踪-correlationid-贯穿与-requestbody-重复读取)
 - [3. MVC 与 Web API 内部底层运行机制（Action Invoker 机制）](#3-mvc-与-web-api-内部底层运行机制action-invoker-机制)
   - [3.1 终结点路由（Endpoint Routing）匹配与逻辑短路](#31-终结点路由endpoint-routing匹配与逻辑短路)
   - [3.2 Action 激活与 IControllerActivator 源码级流转](#32-action-激活与-icontrolleractivator-源码级流转)
   - [3.3 模型绑定（Model Binding）与验证管道底层](#33-模型绑定model-binding与验证管道底层)
   - [3.4 五大 Filter 管道生命周期与拦截执行序列](#34-五大-filter-管道生命周期与拦截执行序列)
-- [4. 依赖注入（DI）底层架构与生产级避坑](#4-依赖注入di底层架构与生产级避坑)
+- [4. 依赖注入（DI）底层架构与常见问题](#4-依赖注入di底层架构与常见问题)
   - [4.1 ServiceDescriptor 与 ServiceProvider 引擎架构](#41-servicedescriptor-与-serviceprovider-引擎架构)
   - [4.2 致命陷阱：单例捕获（Captive Dependencies）根因与 ValidateScopes](#42-致命陷阱单例捕获captive-dependencies根因与-validatescopes)
   - [4.3 异步线程与后台任务：IServiceScopeFactory 生产标准范式](#43-异步线程与后台任务iservicescopefactory-生产标准范式)
@@ -266,7 +266,7 @@ public class TenantResolutionMiddleware : IMiddleware
 
 ---
 
-### 2.3 生产级实战：链路追踪 CorrelationId 贯穿与 Request.Body 重复读取
+### 2.3 常用示例：链路追踪 CorrelationId 贯穿与 Request.Body 重复读取
 
 在企业级微服务或日志排查中，面临两个高频痛点：
 1. **全局链路追踪 ID**：必须在请求刚进入时生成或继承 TraceId，并贯穿于请求头、日志上下文中。
@@ -411,7 +411,7 @@ Filters 紧密包裹着 Action 的执行生命周期，各司其职：
 
 ---
 
-## 4. 依赖注入（DI）底层架构与生产级避坑
+## 4. 依赖注入（DI）底层架构与常见问题
 
 ### 4.1 ServiceDescriptor 与 ServiceProvider 引擎架构
 

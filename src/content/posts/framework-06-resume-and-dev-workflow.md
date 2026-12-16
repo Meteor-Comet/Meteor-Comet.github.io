@@ -9,7 +9,7 @@ tags:
   - 架构设计
   - 断点续接
 draft: false
-series: "BoTech 工业自动化框架开发实战"
+series: "BoTech 工业自动化框架学习笔记"
 series_order: 6
 ---
 

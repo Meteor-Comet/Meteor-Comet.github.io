@@ -1,5 +1,5 @@
 ---
-title: ASP.NET Core 企业级架构实战 (五)：微服务弹性容错、工业 IoT、AI 集成与全栈协同
+title: ASP.NET Core 学习笔记 (五)：服务容错、工业物联网与全栈对接
 published: 2025-01-20
 description: 深度解析高并发 Polly 熔断降级与 .NET 8 RateLimiter、Docker 容器轻量瘦身、工业物联网 SignalR/Channel 高性能推流、Semantic Kernel 与 RAG 大模型落地，以及 xUnit/Vue3 全栈工程化实践。
 image: /images/ASP-NET-Notes.jpg
@@ -11,7 +11,7 @@ tags:
   - 物联网
   - 人工智能
 draft: false
-series: "ASP.NET Core 企业级架构与高并发实战"
+series: "ASP.NET Core 后端开发学习笔记"
 seriesOrder: 5
 ---
 
@@ -29,15 +29,15 @@ seriesOrder: 5
 
 - [1. 高并发系统弹性容错体系（Polly & .NET 8 RateLimiter）](#1-高并发系统弹性容错体系polly--net-8-ratelimiter)
   - [1.1 熔断降级三态机模型：Closed, Open 与 Half-Open](#11-熔断降级三态机模型closed-open-与-half-open)
-  - [1.2 Polly v8 弹性流水线实战：退避重试、熔断与降级回退](#12-polly-v8-弹性流水线实战退避重试熔断与降级回退)
+  - [1.2 Polly v8 弹性流水线示例：退避重试、熔断与降级回退](#12-polly-v8-弹性流水线示例退避重试熔断与降级回退)
   - [1.3 .NET 8 原生 System.Threading.RateLimiting 工业级限流](#13-net-8-原生-systemthreadingratelimiting-工业级限流)
 - [2. 容器化微服务基础设施（Docker & 健康检查）](#2-容器化微服务基础设施docker--健康检查)
   - [2.1 Docker 多阶段构建与 Ubuntu Chiseled 极简镜像瘦身](#21-docker-多阶段构建与-ubuntu-chiseled-极简镜像瘦身)
-  - [2.2 企业级 Docker-Compose 综合编排实战](#22-企业级-docker-compose-综合编排实战)
+  - [2.2 企业级 Docker-Compose 综合编排示例](#22-企业级-docker-compose-综合编排示例)
   - [2.3 容器探针：ASP.NET Core 健康检查（Liveness & Readiness）](#23-容器探针aspnet-core-健康检查liveness--readiness)
 - [3. 企业级高频实时交互与数据通道（协同办公、大屏、长连接与物联网）](#3-企业级高频实时交互与数据通道协同办公大屏长连接与物联网)
   - [3.1 System.Threading.Channels 高性能无锁生产-消费削峰通道](#31-systemthreadingchannels-高性能无锁生产-消费削峰通道)
-  - [3.2 SignalR 生产级实战：WebSocket 升级与分布式 Redis Backplane 扩展](#32-signalr-生产级实战websocket-升级与分布式-redis-backplane-扩展)
+  - [3.2 SignalR 常用示例：WebSocket 升级与分布式 Redis Backplane 扩展](#32-signalr-常用示例websocket-升级与分布式-redis-backplane-扩展)
   - [3.3 客户端与云端通信链路：HttpClient 弹性流式拉取深度最佳实践](#33-客户端与云端通信链路httpclient-弹性流式拉取深度最佳实践)
 - [4. 现代化 AI 赋能：大模型与 RAG 在 .NET 平台落地](#4-现代化-ai-赋能大模型与-rag-在-net-平台落地)
   - [4.1 微软官方 Semantic Kernel 架构与原生 Plugin 扩展](#41-微软官方-semantic-kernel-架构与原生-plugin-扩展)
@@ -78,7 +78,7 @@ stateDiagram-v2
 
 ---
 
-### 1.2 Polly v8 弹性流水线实战：退避重试、熔断与降级回退
+### 1.2 Polly v8 弹性流水线示例：退避重试、熔断与降级回退
 
 在 .NET 8 中，微软与 Polly 团队推出了全新的 **Polly v8（ResiliencePipeline）**，性能相比旧版提升数倍，并深度与 `Microsoft.Extensions.Resilience` 集成。
 
@@ -213,7 +213,7 @@ ENTRYPOINT ["dotnet", "MyApp.Api.dll"]
 
 ---
 
-### 2.2 企业级 Docker-Compose 综合编排实战
+### 2.2 企业级 Docker-Compose 综合编排示例
 
 在本地研发与私有化部署中，通过 `docker-compose.yml` 快速拉起包含 API、MySQL、Redis 与 RabbitMQ 的全套拓扑：
 
@@ -378,9 +378,9 @@ public class MetricsConsumerWorker : BackgroundService
 
 ---
 
-### 3.2 SignalR 生产级实战：WebSocket 升级与分布式 Redis Backplane 扩展
+### 3.2 SignalR 常用示例：WebSocket 升级与分布式 Redis Backplane 扩展
 
-#### A. 强类型 Hub 契约设计
+#### A. 强类型 Hub 接口定义
 避免硬编码方法名字符串，通过接口定义客户端方法：
 
 ```csharp
@@ -952,7 +952,7 @@ flowchart TD
     Store -->|遥测数值指标时间序列| ECharts[ECharts 动态折线与仪表盘]
 ```
 
-#### A. Cesium 在 Vue 3 中的核心避坑准则与生命周期管理
+#### A. Cesium 在 Vue 3 中的核心注意事项与生命周期管理
 > [!CAUTION]
 > **Vue 3 响应式代理（Proxy）毁灭性陷阱**：
 > 坚决禁止将 Cesium 的 `Viewer` 对象赋值给 Vue 的 `ref()` 或 `reactive()`！

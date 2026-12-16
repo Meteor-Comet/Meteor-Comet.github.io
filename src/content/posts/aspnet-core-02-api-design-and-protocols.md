@@ -1,5 +1,5 @@
 ---
-title: ASP.NET Core 企业级架构实战 (二)：现代化 API 契约、协议演进与前后端工程化协同
+title: ASP.NET Core 学习笔记 (二)：接口设计、通信协议与前后端联调
 published: 2025-01-12
 description: 深度解析 RESTful 规范、Swagger/OpenAPI 自动化契约工程、gRPC 与 GraphQL 通信选型、DTO 映射架构、CORS 避坑及 RFC 7807 统一错误防御。
 image: /images/ASP-NET-Notes.jpg
@@ -10,7 +10,7 @@ tags:
   - 架构设计
   - 前后端协同
 draft: false
-series: "ASP.NET Core 企业级架构与高并发实战"
+series: "ASP.NET Core 后端开发学习笔记"
 seriesOrder: 2
 ---
 
@@ -31,20 +31,20 @@ seriesOrder: 2
   - [1.2 企业级 URI 资源建模与 API 版本控制（Versioning）](#12-企业级-uri-资源建模与-api-版本控制versioning)
 - [2. Swagger / OpenAPI 3.0 企业级工程化定制](#2-swagger--openapi-30-企业级工程化定制)
   - [2.1 XML 注释、SchemaFilter 扩展与枚举友好渲染](#21-xml-注释schemafilter-扩展与枚举友好渲染)
-  - [2.2 契约驱动协同：基于 OpenAPI 的前后端并行 Mock 方案](#22-契约驱动协同基于-openapi-的前后端并行-mock-方案)
+  - [2.2 接口先行协同：基于 OpenAPI 的前后端并行 Mock 方案](#22-接口先行协同基于-openapi-的前后端并行-mock-方案)
   - [2.3 JWT Bearer 鉴权闭环与多环境隔离配置](#23-jwt-bearer-鉴权闭环与多环境隔离配置)
-  - [2.4 前端 Vue 3 (Vite + TypeScript) 契约自动化与工程化协同](#24-前端-vue-3-vite--typescript-契约自动化与工程化协同)
-- [3. 数据契约与协同体系：DTO 设计与零开销映射](#3-数据契约与协同体系dto-设计与零开销映射)
+  - [2.4 前端 Vue 3 (Vite + TypeScript) 接口代码自动生成与协同](#24-前端-vue-3-vite--typescript-接口代码自动生成与协同)
+- [3. 数据格式与接口规范：DTO 设计与零开销映射](#3-数据格式与接口规范dto-设计与零开销映射)
   - [3.1 为什么坚决禁止暴露 Entity：安全与架构隔离底线](#31-为什么坚决禁止暴露-entity安全与架构隔离底线)
-  - [3.2 高性能对象映射选型：Mapster vs AutoMapper 底层与实战](#32-高性能对象映射选型mapster-vs-automapper-底层与实战)
+  - [3.2 高性能对象映射选型：Mapster vs AutoMapper 原理与用法](#32-高性能对象映射选型mapster-vs-automapper-原理与用法)
 - [4. 多维通信协议深度对比与落地：RESTful vs gRPC vs GraphQL](#4-多维通信协议深度对比与落地restful-vs-grpc-vs-graphql)
   - [4.1 三大通信体系全景架构选型矩阵](#41-三大通信体系全景架构选型矩阵)
   - [4.2 gRPC 实战：Protobuf 强类型契约与微服务流式调用](#42-grpc-实战protobuf-强类型契约与微服务流式调用)
-  - [4.3 GraphQL 实战：基于 HotChocolate 解决前端数据过载查询](#43-graphql-实战基于-hotchocolate-解决前端数据过载查询)
-- [5. 前后端联调深度避坑与序列化极致调优](#5-前后端联调深度避坑与序列化极致调优)
-  - [5.1 跨域（CORS）底层预检机制与企业生产避坑指南](#51-跨域cors底层预检机制与企业生产避坑指南)
+  - [4.3 GraphQL 示例：基于 HotChocolate 解决前端数据过载查询](#43-graphql-示例基于-hotchocolate-解决前端数据过载查询)
+- [5. 前后端联调联调常见问题与序列化优化](#5-前后端联调联调常见问题与序列化优化)
+  - [5.1 跨域（CORS）底层预检机制与常见问题说明](#51-跨域cors底层预检机制与常见问题说明)
   - [5.2 System.Text.Json 生产级配置与循环引用解决方案](#52-systemtextjson-生产级配置与循环引用解决方案)
-  - [5.3 零反射极致性能：JSON Source Generators（源生成器）实战](#53-零反射极致性能json-source-generators源生成器实战)
+  - [5.3 零反射极致性能：JSON Source Generators（源生成器）示例](#53-零反射极致性能json-source-generators源生成器示例)
 - [6. 企业级统一响应模型与 RFC 7807 错误防御体系](#6-企业级统一响应模型与-rfc-7807-错误防御体系)
   - [6.1 传统 ApiResponse&lt;T&gt; 封装的弊端与 RFC 7807 标准解构](#61-传统-apiresponset-封装的弊端与-rfc-7807-标准解构)
   - [6.2 .NET 8+ 原生 IExceptionHandler 全局防御工程落地](#62-net-8-原生-iexceptionhandler-全局防御工程落地)
@@ -82,7 +82,7 @@ seriesOrder: 2
 - **层级关系建模**：`GET /api/v1/factories/{factoryId}/lines/{lineId}/devices` 代表从属层级。
 - **过滤与分页收拢至 Query**：不要把查询条件拼入 Path，采用 `GET /api/v1/devices?status=running&page=1&pageSize=20`。
 
-#### B. API 版本控制实战（API Versioning）
+#### B. API 版本控制示例（API Versioning）
 随着版本迭代，API 破坏性变更在所难免。在 ASP.NET Core 中，推荐使用官方库 `Asp.Versioning.Mvc`：
 
 ```csharp
@@ -185,7 +185,7 @@ builder.Services.AddSwaggerGen(c =>
 
 ---
 
-### 2.2 契约驱动协同：基于 OpenAPI 的前后端并行 Mock 方案
+### 2.2 接口先行协同：基于 OpenAPI 的前后端并行 Mock 方案
 
 #### 痛点场景：
 传统开发流程中，前端必须等待后端编写完接口代码并发布测试环境后才能开始联调，一旦后端排期延期，整个项目交付直接延误。
@@ -236,7 +236,7 @@ builder.Services.AddSwaggerGen(c =>
 
 ---
 
-### 2.4 前端 Vue 3 (Vite + TypeScript) 契约自动化与工程化协同
+### 2.4 前端 Vue 3 (Vite + TypeScript) 接口代码自动生成与协同
 
 当后端 OpenAPI 契约（`swagger.json`）确立后，前端 Vue 3 工程如何最优雅、最高效地消费该契约？
 
@@ -265,7 +265,7 @@ export default defineConfig({
 });
 ```
 
-#### B. 基于 OpenAPI 自动生成 TypeScript 类型契约
+#### B. 基于 OpenAPI 自动生成 TypeScript 类型定义
 杜绝前端开发人员对照接口文档“人肉手写” TypeScript interface。使用 `openapi-typescript` 工具链：
 ```bash
 # package.json scripts 中配置
@@ -351,7 +351,7 @@ export default service;
 
 ---
 
-## 3. 数据契约与协同体系：DTO 设计与零开销映射
+## 3. 数据格式与接口规范：DTO 设计与零开销映射
 
 ### 3.1 为什么坚决禁止暴露 Entity：安全与架构隔离底线
 
@@ -373,7 +373,7 @@ flowchart LR
 
 ---
 
-### 3.2 高性能对象映射选型：Mapster vs AutoMapper 底层与实战
+### 3.2 高性能对象映射选型：Mapster vs AutoMapper 原理与用法
 
 在多层架构中，Entity 与 DTO 之间的属性互转是最高频的操作。
 - **AutoMapper**：功能极为丰富，但历史上依赖大量运行时反射，学习曲线复杂且存在隐式性能开销。
@@ -432,11 +432,11 @@ public async Task<ActionResult<OrderDetailDto>> GetOrderById(Guid id, [FromServi
 
 ---
 
-### 4.2 gRPC 实战：Protobuf 强类型契约与微服务极速 RPC / 流式调用
+### 4.2 gRPC 示例：Protobuf 接口定义与微服务极速 RPC / 流式调用
 
 在企业微服务内部通信（如 **OTA 机票预订中的 PNR 解析与实时运价核算、金融支付划扣**）或工业监控中，gRPC 是追求低延迟吞吐的首选。
 
-#### A. 定义契约：`flight_pricing.proto`（以 OTA 航司运价计算为例）
+#### A. 定义接口：`flight_pricing.proto`（以 OTA 航司运价计算为例）
 ```protobuf
 syntax = "proto3";
 
@@ -524,7 +524,7 @@ public class FlightPricingServiceImpl : FlightPricingService.FlightPricingServic
 
 ---
 
-### 4.3 GraphQL 实战：基于 HotChocolate 解决前端数据过载查询
+### 4.3 GraphQL 示例：基于 HotChocolate 解决前端数据过载查询
 
 #### 痛点场景：
 在电商、CRM 客户全景或复杂 ERP 系统中，前端页面通常需要一个高度定制的聚合视图（例如：同时展示客户基本信息、会员等级、最近 3 笔订单、可用优惠券与关联收货地址）。
@@ -573,9 +573,9 @@ query {
 
 ---
 
-## 5. 前后端联调深度避坑与序列化极致调优
+## 5. 前后端联调联调常见问题与序列化优化
 
-### 5.1 跨域（CORS）底层预检机制与企业生产避坑指南
+### 5.1 跨域（CORS）底层预检机制与常见问题说明
 
 #### A. CORS 底层交互流转
 现代浏览器在发起跨域且非“简单请求”（例如包含了自定义请求头 `Authorization` 或 `Content-Type: application/json`）时，**会先自动发起一次 HTTP OPTIONS 预检请求（Preflight Request）**。
@@ -626,7 +626,7 @@ builder.Services.AddControllers()
 
 ---
 
-### 5.3 零反射极致性能：JSON Source Generators（源生成器）实战
+### 5.3 零反射极致性能：JSON Source Generators（源生成器）示例
 
 传统序列化库（包括旧版 Newtonsoft.Json）在反序列化时高度依赖**运行时反射**，需要动态分析类的元数据并构建属性存取器。这在高并发微服务启动阶段以及原生 AOT（Ahead-Of-Time）剪裁编译时是性能与稳定性的瓶颈。
 

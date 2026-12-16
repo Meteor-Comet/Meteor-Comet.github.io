@@ -1,5 +1,5 @@
 ---
-title: SQL Server 与 T-SQL 深度学习笔记与实战记录
+title: SQL Server 与 T-SQL 学习笔记
 published: 2023-10-15
 description: 从基础CRUD到存储过程、事务、索引、游标与并发控制的万字高阶实战解析
 image: /images/tsql-learning.jpg
@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-# SQL Server 与 T-SQL 深度学习笔记与实战记录
+# SQL Server 与 T-SQL 学习笔记
 
 无论你是刚刚接触数据库的新手，还是想要系统复习 T-SQL 及高级特性（如：复杂联表、窗口函数、存储过程调优、事务全隔离级别并发、游标细节、各类锁机制等）的开发者，这份学习笔记都能为你提供一条从入门到骨灰级的清晰路径。全篇几乎囊括了所有后端研发必考必用的核心知识点。
 
@@ -27,14 +27,14 @@ draft: false
 
 ## 目录
 
-- [1. 深入理解 SQL Server 与 T-SQL 体系架构](#1-深入理解-sql-server-与-t-sql-体系架构)
+- [1. 深入理解 SQL Server 与 T-SQL 结构说明](#1-深入理解-sql-server-与-t-sql-结构说明)
   - [1.1 什么是 SQL Server 和 T-SQL？](#11-什么是-sql-server-和-t-sql)
   - [1.2 系统数据库简介](#12-系统数据库简介)
 - [2. DDL 进阶：数据库、表设计与 6 大精密约束](#2-ddl-进阶数据库表设计与-6-大精密约束)
   - [2.1 数据库的高级创建方式](#21-数据库的高级创建方式)
   - [2.2 表的 6 大核弹级约束 (Constraints)的设计](#22-表的-6-大核弹级约束-constraints的设计)
   - [2.3 修改现存结构的利器 (ALTER)](#23-修改现存结构的利器-alter)
-- [3. DML 深度实战：CRUD 与 高级数据操纵](#3-dml-深度实战crud-与-高级数据操纵)
+- [3. DML 常用操作：CRUD 与 高级数据操纵](#3-dml-常用操作crud-与-高级数据操纵)
   - [3.1 猛烈的数据充填：Insert 的所有形态](#31-猛烈的数据充填insert-的所有形态)
   - [3.2 冷酷的抹杀：Delete 与 Truncate](#32-冷酷的抹杀delete-与-truncate)
   - [3.3 精心雕琢的更新：Update](#33-精心雕琢的更新update)
@@ -71,7 +71,7 @@ draft: false
 </div>
 </details>
 
-## 1. 深入理解 SQL Server 与 T-SQL 体系架构
+## 1. 深入理解 SQL Server 与 T-SQL 结构说明
 
 ### 1.1 什么是 SQL Server 和 T-SQL？
 *   **SQL Server** 是微软开发的企业级关系型数据库管理系统（RDBMS）。它的网络层使用 TDS 协议，底层拥有独立的 SQLOS 操作系统用来管理内存、线程调度和 I/O，极大地榨干了 Windows Server 环境的物理机性能。
@@ -176,7 +176,7 @@ ALTER TABLE Employee ADD CONSTRAINT CK_Employee_Salary CHECK (Salary >= 3000.00)
 
 ---
 
-## 3. DML 深度实战：CRUD 与 高级数据操纵
+## 3. DML 常用操作：CRUD 与 高级数据操纵
 
 DML 负责所有涉及到数据进出的交互。
 

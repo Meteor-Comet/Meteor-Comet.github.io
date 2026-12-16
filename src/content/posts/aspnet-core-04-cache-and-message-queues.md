@@ -1,5 +1,5 @@
 ---
-title: ASP.NET Core 企业级架构实战 (四)：Redis 分布式缓存与 RabbitMQ 异步解耦工程落地
+title: ASP.NET Core 学习笔记 (四)：Redis 缓存与 RabbitMQ 消息队列
 published: 2025-01-18
 description: 深度解析 Redis 高性能数据结构选型、缓存四大金刚防御全景（穿透/击穿/雪崩/双写一致性）、Lua 原子分布式锁，以及 RabbitMQ 拓扑、死信延迟队列、可靠性投递与消费幂等闭环。
 image: /images/ASP-NET-Notes.jpg
@@ -11,7 +11,7 @@ tags:
   - 分布式
   - 消息队列
 draft: false
-series: "ASP.NET Core 企业级架构与高并发实战"
+series: "ASP.NET Core 后端开发学习笔记"
 seriesOrder: 4
 ---
 
@@ -30,13 +30,13 @@ seriesOrder: 4
 - [1. Redis 生产级进阶与核心数据结构选型](#1-redis-生产级进阶与核心数据结构选型)
   - [1.1 为什么 Redis 如此快？单线程多路复用与内存架构](#11-为什么-redis-如此快单线程多路复用与内存架构)
   - [1.2 五大基础与高级数据结构企业级业务映射](#12-五大基础与高级数据结构企业级业务映射)
-  - [1.3 StackExchange.Redis 生产级连接池与超时避坑](#13-stackexchangeredis-生产级连接池与超时避坑)
-- [2. 高并发缓存四大金刚防御全景方案与实战](#2-高并发缓存四大金刚防御全景方案与实战)
+  - [1.3 StackExchange.Redis 连接池配置与超时问题](#13-stackexchangeredis-连接池配置与超时问题)
+- [2. 高并发缓存四大金刚防御全景方案与示例](#2-高并发缓存四大金刚防御全景方案与示例)
   - [2.1 缓存穿透（Cache Penetration）：布隆过滤器 vs 空值缓存](#21-缓存穿透cache-penetration布隆过滤器-vs-空值缓存)
   - [2.2 缓存击穿（Cache Breakdown）：互斥锁 vs 逻辑过期后台异步刷新](#22-缓存击穿cache-breakdown互斥锁-vs-逻辑过期后台异步刷新)
   - [2.3 缓存雪崩（Cache Avalanche）：随机 TTL 与多级缓存（L1+L2）](#23-缓存雪崩cache-avalanche随机-ttl-与多级缓存l1l2)
   - [2.4 双写一致性（Cache Consistency）：Cache-Aside 与延迟双删深度剖析](#24-双写一致性cache-consistencycache-aside-与延迟双删深度剖析)
-- [3. 生产级 Redis 分布式锁闭环实战](#3-生产级-redis-分布式锁闭环实战)
+- [3. 生产级 Redis 分布式锁闭环示例](#3-生产级-redis-分布式锁闭环示例)
   - [3.1 单机 SETNX 的致命缺陷：死锁与误删他人锁](#31-单机-setnx-的致命缺陷死锁与误删他人锁)
   - [3.2 工业级分布式锁三要素：原子加锁 + 唯一 Token + Lua 释放](#32-工业级分布式锁三要素原子加锁--唯一-token--lua-释放)
   - [3.3 锁续期（Watchdog）与 RedLock 算法争议剖析](#33-锁续期watchdog与-redlock-算法争议剖析)
@@ -94,11 +94,11 @@ flowchart TD
 
 ---
 
-### 1.3 StackExchange.Redis 生产级连接池与超时避坑
+### 1.3 StackExchange.Redis 连接池配置与超时问题
 
 在 C# 中，`StackExchange.Redis` 是官方推荐的底层驱动。它的核心特性是**全异步多路复用（ConnectionMultiplexer）**。
 
-#### 生产三大避坑原则：
+#### 三个常见注意事项：
 1. **ConnectionMultiplexer 必须全局单例（Singleton）**：
    严禁在每次请求或仓储中 `using var conn = ConnectionMultiplexer.Connect(...)`！建立 TCP 连接与握手极其沉重，频繁新建会导致端口耗尽与内存泄漏。
 2. **高并发下应对 ThreadPool 饥饿导致 Timeout**：
@@ -120,7 +120,7 @@ flowchart TD
 
 ---
 
-## 2. 高并发缓存四大金刚防御全景方案与实战
+## 2. 高并发缓存四大金刚防御全景方案与示例
 
 在每秒数万甚至数十万 QPS 的大型系统中，缓存策略的微小疏漏都会直接将底层关系型数据库瞬间打垮。
 
@@ -281,7 +281,7 @@ public async Task UpdateProductPriceAsync(string productId, decimal newPrice)
 
 ---
 
-## 3. 生产级 Redis 分布式锁闭环实战
+## 3. 生产级 Redis 分布式锁闭环示例
 
 ### 3.1 单机 SETNX 的致命缺陷：死锁与误删他人锁
 

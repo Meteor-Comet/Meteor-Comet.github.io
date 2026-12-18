@@ -8,6 +8,7 @@ tags:
   - 工业控制
   - 架构设计
 draft: false
+secret: true
 series: "BoTech 工业自动化框架学习笔记"
 series_order: 2
 ---
